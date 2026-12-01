@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#09090f">
+  <meta name="description" content="AI Video Studio — творческая студия видео, озвучки и монтажа">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="styles.css">
+  <title>AI Video Studio</title>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand"><div class="brand-mark">✦</div><div><b>AI VIDEO</b><span>STUDIO</span></div></div>
+      <button class="nav active" data-tab="create"><span>✧</span> Создать</button>
+      <button class="nav" data-tab="voice"><span>◖</span> Озвучка</button>
+      <button class="nav" data-tab="edit"><span>▤</span> Монтаж</button>
+      <button class="nav" data-tab="images"><span>▧</span> Изображения</button>
+      <div class="side-bottom"><div class="status-dot"></div><span>Локальный режим</span><small>Без подписки</small></div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div class="mobile-brand"><span class="brand-mark">✦</span> AI VIDEO STUDIO</div>
+        <div class="crumb">Рабочее пространство <span>/</span> <b id="crumbName">Создать</b></div>
+        <div class="top-actions"><span class="free-pill">FREE MODE</span><button class="icon-btn" id="helpBtn" aria-label="Помощь">?</button></div>
+      </header>
+
+      <section class="view active" id="view-create">
+        <div class="hero">
+          <div class="eyebrow"><i></i> ТВОРЧЕСКАЯ СТУДИЯ НА БАЗЕ ИИ</div>
+          <h1>Твоя идея.<br><em>Твоё видео.</em></h1>
+          <p>Создавай сценарии, озвучивай, собирай ролики и готовь контент для соцсетей — в одном месте.</p>
+          <div class="hero-actions"><button class="primary" id="startCreate">＋ Новый проект <span>→</span></button><span class="hint">Начни с текста или загрузи свои медиа</span></div>
+          <div class="orb orb-one"></div><div class="orb orb-two"></div>
+        </div>
+
+        <div class="section-head"><div><div class="eyebrow">БЫСТРЫЙ СТАРТ</div><h2>Что создаём сегодня?</h2></div><span class="muted">Выбери инструмент</span></div>
+        <div class="tool-grid">
+          <button class="tool-card featured" data-go="edit"><div class="tool-icon">▶</div><b>Видео и монтаж</b><span>Загрузи видео, добавь текст и звук</span><i>Открыть редактор ↗</i></button>
+          <button class="tool-card" data-go="voice"><div class="tool-icon pink">♫</div><b>ИИ-озвучка</b><span>Преврати текст в речь</span><i>Попробовать ↗</i></button>
+          <button class="tool-card" data-go="images"><div class="tool-icon blue">✧</div><b>Идеи и визуал</b><span>Сценарии, промпты, обложки</span><i>Открыть ↗</i></button>
+        </div>
+
+        <div class="section-head recent-head"><div><div class="eyebrow">ТВОИ РАБОТЫ</div><h2>Последние проекты</h2></div><span class="muted" id="projectCount">0 проектов</span></div>
+        <div id="projectList" class="project-list"><div class="empty-state"><span>✧</span><b>Здесь появятся твои проекты</b><small>Создай первый ролик — и он сохранится в этом браузере.</small></div></div>
+      </section>
+
+      <section class="view" id="view-voice">
+        <div class="page-title"><div class="eyebrow">VOICE LAB</div><h1>Озвучь свою <em>идею.</em></h1><p>Введи текст и прослушай его голосом устройства. На iPhone доступные голоса зависят от iOS.</p></div>
+        <div class="panel voice-panel">
+          <label for="voiceText">ТЕКСТ ДЛЯ ОЗВУЧКИ</label>
+          <textarea id="voiceText" rows="7" placeholder="Например: Привет! Сегодня покажу вам кое-что действительно интересное..."></textarea>
+          <div class="field-row"><div class="field"><label for="voiceSelect">ГОЛОС</label><select id="voiceSelect"><option value="">Автоматический русский</option></select></div><div class="field"><label for="voiceRate">СКОРОСТЬ <b id="rateVal">1.0×</b></label><input id="voiceRate" type="range" min=".65" max="1.4" step=".05" value="1"></div></div>
+          <div class="panel-actions"><button class="primary" id="speakBtn">▶ Прослушать</button><button class="secondary" id="stopSpeak">■ Остановить</button><button class="secondary" id="copyVoice">Копировать текст</button></div>
+          <p class="note">Озвучка выполняется средствами браузера и не требует платного API. Чтобы скачать аудиофайл, понадобится отдельный TTS-движок или серверная интеграция.</p>
+        </div>
+      </section>
+
+      <section class="view" id="view-edit">
+        <div class="page-title compact"><div class="eyebrow">VIDEO WORKSPACE</div><h1>Монтажная <em>комната.</em></h1><p>Добавь своё видео или фото, подготовь титры и собери проект.</p></div>
+        <div class="editor-layout">
+          <div class="preview-wrap">
+            <div class="preview-top"><span>ПРЕДПРОСМОТР</span><span id="mediaType">Нет медиа</span></div>
+            <div class="preview" id="preview">
+              <div class="preview-placeholder"><div class="play-symbol">▶</div><b>Твой кадр появится здесь</b><small>Загрузи видео или изображение ниже</small></div>
+              <video id="videoPreview" playsinline controls hidden></video>
+              <img id="imagePreview" alt="Предпросмотр" hidden>
+              <div class="subtitle-overlay" id="subtitleOverlay"></div>
+            </div>
+            <div class="preview-controls"><button class="secondary small" id="playPause">▶ Воспроизвести</button><span id="durationLabel">00:00</span></div>
+          </div>
+          <div class="panel edit-controls">
+            <div class="control-block"><label>1. ЗАГРУЗИ МЕДИА</label><label class="upload-zone" for="mediaInput"><span>＋</span><b>Выбрать файл</b><small>Видео или изображение с iPhone</small></label><input type="file" id="mediaInput" accept="video/*,image/*" hidden></div>
+            <div class="control-block"><label for="subtitleText">2. ТЕКСТ НА ЭКРАНЕ</label><textarea id="subtitleText" rows="3" placeholder="Напиши заголовок или субтитр..."></textarea><div class="check-row"><input type="checkbox" id="showSubtitle" checked><label for="showSubtitle">Показывать на предпросмотре</label></div></div>
+            <div class="control-block"><label for="projectName">3. НАЗВАНИЕ ПРОЕКТА</label><input id="projectName" type="text" value="Мой первый ролик"></div>
+            <button class="primary full" id="saveProject">Сохранить проект</button>
+            <button class="secondary full" id="downloadMedia">Скачать исходное медиа</button>
+            <p class="note">Сейчас редактор работает локально: сохраняет проект и титры. Полноценный экспорт смонтированного видео и облачная ИИ-генерация подключаются отдельным backend.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="view" id="view-images">
+        <div class="page-title"><div class="eyebrow">IDEA GENERATOR</div><h1>Из идеи в <em>концепцию.</em></h1><p>Подготовь сценарий и промпт для генератора изображений или видео.</p></div>
+        <div class="panel">
+          <label for="ideaInput">О ЧЁМ БУДЕТ ТВОЙ РОЛИК?</label>
+          <textarea id="ideaInput" rows="3" placeholder="Например: девушка делает обзор розового квадроцикла на природе..."></textarea>
+          <div class="field-row"><div class="field"><label for="formatSelect">ФОРМАТ</label><select id="formatSelect"><option>TikTok / Reels (9:16)</option><option>YouTube (16:9)</option><option>Квадрат (1:1)</option></select></div><div class="field"><label for="toneSelect">СТИЛЬ</label><select id="toneSelect"><option>Рекламный, динамичный</option><option>Кинематографичный</option><option>Живой блог</option><option>Юмор</option><option>Обучающий</option></select></div></div>
+          <button class="primary" id="generateScript">✧ Создать сценарий</button>
+          <div class="output-area" id="scriptOutput"><span class="muted">Твой сценарий появится здесь.</span></div>
+          <div class="panel-actions"><button class="secondary" id="copyScript">Копировать сценарий</button><button class="secondary" id="useVoice">Озвучить сценарий ↗</button></div>
+        </div>
+        <div class="panel prompt-panel"><div class="eyebrow">AI PROMPT BUILDER</div><h2>Промпт для генерации</h2><textarea id="promptInput" rows="3" placeholder="Опиши сцену, стиль, движения камеры и освещение..."></textarea><button class="secondary" id="copyPrompt">Копировать промпт</button></div>
+      </section>
+
+      <footer>AI VIDEO STUDIO <span>•</span> Локальная версия · Ваши файлы остаются на устройстве</footer>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+  <dialog id="helpDialog"><div class="dialog-inner"><button class="close" id="closeHelp">×</button><div class="eyebrow">КАК ЭТО РАБОТАЕТ</div><h2>Твоя студия — в браузере.</h2><p>Эта первая версия уже умеет загружать локальные медиа, озвучивать текст голосами iOS, создавать заготовки сценариев и сохранять проекты в браузере.</p><p>Для настоящей генерации видео, изображений и скачиваемой ИИ-озвучки понадобится подключить сервер и выбранные модели. Секретные API-ключи нельзя хранить прямо в приложении.</p><button class="primary full" id="closeHelp2">Понятно</button></div></dialog>
+  <script src="app.js"></script>
+</body>
+</html>
